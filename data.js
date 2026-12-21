@@ -1,0 +1,30 @@
+const games=[];
+function row(n,x,y,w,h,items){
+items.split('|').forEach((t,i)=>{if(t)games.push({id:n+'-'+y+'-'+i,p:'PS'+t[0],name:t.slice(1),img:String(n).padStart(2,'0')+'.jpg',x:x+w*i+3,y:y+3,w:w-6,h:h-6})})}
+row(11,27,4,102,124,'5The Last of Us Parte I|5Demon’s Souls|5Grand Theft Auto V|5Uncharted: Legacy of Thieves Collection')
+row(11,25,130,103,126,'5Devil May Cry 5 Special Edition||5God of War Ragnarök|4Uncharted: The Nathan Drake Collection')
+row(13,9,17,89,112,'5LEGO Star Wars: The Skywalker Saga|5Spider-Man: Miles Morales|5Elden Ring|5Diablo IV|5Gran Turismo 7')
+row(13,8,130,90,112,'5Gears of War: Reloaded|5Need for Speed Unbound||5Hogwarts Legacy|5WWE 2K24')
+row(14,68,4,114,122,'4NieR: Automata|4Cuphead|4Little Nightmares II')
+row(14,64,128,115,128,'4Ghost of Tsushima Director’s Cut||5Astro Bot')
+row(6,5,19,90,109,'5Resident Evil 2|5Resident Evil 3|5Resident Evil 7 Gold Edition|5Resident Evil 4|5Resident Evil Village Gold Edition')
+row(6,4,130,91,115,'4Resident Evil 4|4Resident Evil Village|4Resident Evil 7 Biohazard|4Resident Evil 2|4Resident Evil Revelations 2')
+row(4,25,9,103,120,'4Mortal Kombat 11 Ultimate|5Mortal Kombat 11 Ultimate|5Tekken 8|4Tekken 7')
+row(4,25,130,103,117,'4Injustice 2 Legendary Edition|5Mortal Kombat 1|5Street Fighter 6')
+row(3,22,1,104,89,'4God of War|4God of War Ragnarök|4God of War III Remastered')
+row(3,21,92,104,87,'4Bloodborne GOTY|4Bloodborne|4Final Fantasy XV|4Final Fantasy VII Remake')
+row(3,20,180,105,79,'4Hogwarts Legacy||4Dark Souls III: The Fire Fades|4Shadow of Mordor')
+row(2,60,3,114,127,'4Crash Bandicoot N. Sane Trilogy|4LEGO Star Wars: El despertar de la Fuerza|4Ratchet & Clank')
+row(2,60,131,114,127,'4Just Dance 2019|4Plants vs. Zombies Garden Warfare 2|4LEGO Los Increíbles')
+row(7,9,15,89,112,'4Days Gone|4The Last of Us Parte II|4Dying Light 2 Stay Human|4DmC Definitive Edition|4Dead Island 2')
+row(7,8,128,90,113,'4Back 4 Blood Special Edition')
+row(8,27,5,104,121,'4Call of Duty: Black Ops Cold War|4Call of Duty: Black Ops III|4Ghost Recon Wildlands|4Fallout 4')
+row(8,17,128,107,128,'4Battlefield 4|4Battlefield V|4Sniper Elite III|4Borderlands 3')
+row(9,25,5,104,121,'4WWE 2K17|4WWE 2K20|5Persona 5 Tactica|5Dragon Ball Z: Kakarot')
+row(9,20,127,106,127,'4Jump Force||5Dragon Ball: Sparking! Zero|4Dragon Ball Z: Kakarot')
+row(10,8,3,111,128,'4Horizon Zero Dawn Edición Completa|4Detroit: Become Human|4Red Dead Redemption 2|4Gravel')
+row(10,8,133,111,125,'4WRC 8||4DiRT Rally|4Need for Speed Rivals')
+row(15,78,2,104,124,'5Final Fantasy VII Rebirth|5Final Fantasy XVI')
+const priority=['5God of War','5Spider','5Grand','4Red Dead','5Elden','5Resident Evil 4','5The Last','5Astro','5Tekken','4Ghost']
+function rank(g){let i=priority.findIndex(s=>(g.p.slice(-1)+g.name).startsWith(s));return i<0?99:i}
+games.sort((a,b)=>rank(a)-rank(b))
